@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agenticMail — Vertical Thumbnail (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrap {
+    aspect-ratio: 9 / 16;
+    height: 100vh;
+    max-width: 100vw;
+    position: relative;
+    container-type: size;
+}
+
+.stage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background:
+        radial-gradient(ellipse 85% 35% at 50% 10%, rgba(139, 92, 246, 0.45), transparent),
+        radial-gradient(ellipse 85% 35% at 50% 90%, rgba(56, 189, 248, 0.30), transparent),
+        radial-gradient(ellipse 60% 30% at 50% 55%, rgba(236, 72, 153, 0.15), transparent),
+        #0a0a12;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8cqh 6cqw;
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+    background-size: 6cqw 6cqw;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 90%);
+    pointer-events: none;
+}
+
+.top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2cqh;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5cqw;
+    padding: 1.2cqh 3cqw;
+    border-radius: 100px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    font-size: 2cqw;
+    font-weight: 600;
+    color: #6ee7b7;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(10px);
+}
+
+.badge .dot {
+    width: 1.4cqw;
+    height: 1.4cqw;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 2cqw #10b981;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+}
+
+.logo {
+    width: 12cqw;
+    height: 12cqw;
+    border-radius: 3cqw;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    display: grid;
+    place-items: center;
+    font-size: 7cqw;
+    box-shadow: 0 4cqh 8cqh rgba(139, 92, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.brand-text h1 {
+    font-size: 7cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-text span {
+    font-size: 2.2cqw;
+    color: #94a3b8;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.middle {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3cqh;
+}
+
+.headline {
+    font-size: 14cqw;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    padding-bottom: 0.1em;
+}
+
+.headline .gradient {
+    background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 55%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    padding-bottom: 0.12em;
+}
+
+.tagline {
+    font-size: 3.2cqw;
+    color: #cbd5e1;
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 88%;
+}
+
+.tagline strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2cqh;
+    width: 100%;
+    align-items: center;
+}
+
+.pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5cqw;
+    width: 100%;
+    max-width: 90%;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    padding: 2.2cqh 3cqw;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 3cqw;
+    backdrop-filter: blur(10px);
+}
+
+.pill .ic {
+    font-size: 5cqw;
+    width: 8cqw;
+    height: 8cqw;
+    border-radius: 2cqw;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.pill:nth-child(1) .ic { --bg: rgba(139,92,246,0.15); --border: rgba(139,92,246,0.4); }
+.pill:nth-child(2) .ic { --bg: rgba(6,182,212,0.15);  --border: rgba(6,182,212,0.4); }
+.pill:nth-child(3) .ic { --bg: rgba(236,72,153,0.15); --border: rgba(236,72,153,0.4); }
+.pill:nth-child(4) .ic { --bg: rgba(16,185,129,0.15); --border: rgba(16,185,129,0.4); }
+
+.pill .txt {
+    font-size: 2.6cqw;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: -0.01em;
+}
+
+.swipe {
+    font-size: 2.2cqw;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 1cqh;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(0.8cqh); opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="stage">
+        <div class="grid-bg"></div>
+
+        <div class="top">
+            <div class="badge">
+                <span class="dot"></span>
+                100% LOCAL · FREE
+            </div>
+            <div class="brand">
+                <div class="logo">🤖</div>
+                <div class="brand-text">
+                    <h1>agenticMail</h1>
+                    <span>Telegram · Gmail · Llama</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="middle">
+            <h2 class="headline">
+                Your Inbox,<br>
+                <span class="gradient">Now Agentic.</span>
+            </h2>
+            <p class="tagline">
+                A Telegram bot that reads, <strong>summarizes</strong>, and <strong>replies</strong> to your Gmail — powered by a <strong>local Llama 3.2</strong>.
+            </p>
+        </div>
+
+        <div class="bottom">
+            <div class="pills">
+                <div class="pill">
+                    <span class="ic">📝</span>
+                    <span class="txt">AI Summaries</span>
+                </div>
+                <div class="pill">
+                    <span class="ic">✉️</span>
+                    <span class="txt">Smart Replies</span>
+                </div>
+                <div class="pill">
+                    <span class="ic">🖼️</span>
+                    <span class="txt">Image Support</span>
+                </div>
+                <div class="pill">
+                    <span class="ic">🔒</span>
+                    <span class="txt">100% Private</span>
+                </div>
+            </div>
+            <div class="swipe">▲ Live Demo Below ▲</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
